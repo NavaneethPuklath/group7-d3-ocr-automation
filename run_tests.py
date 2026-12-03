@@ -452,10 +452,29 @@ def main():
                         n = scan_one(app, os.path.join(SUITE, c['image']), c['stem'])
                         print('   ok, %d chars, %.0fs' % (n, time.time() - t0), flush=True)
                     except Exception as e:
-                        failed.append(c['test_id'])
-                        print('   FAILED: %s' % e, flush=True)
+                        # Appium's helper on the device can be killed (e.g. by another tool running
+                        # "uiautomator dump"): start a fresh Appium session and retry this case once
+                        if not any(k in str(e) for k in ('instrumentation process is not running', 'session', 'Session')):
+                            failed.append(c['test_id'])
+                            print('   FAILED: %s' % e, flush=True)
+                            continue
+                        print('   Appium session lost - starting a new one and retrying', flush=True)
+                        try:
+                            app.quit()
+                        except Exception:
+                            pass
+                        try:
+                            app = AdobeScan()
+                            n = scan_one(app, os.path.join(SUITE, c['image']), c['stem'])
+                            print('   ok, %d chars, %.0fs (after reconnect)' % (n, time.time() - t0), flush=True)
+                        except Exception as e2:
+                            failed.append(c['test_id'])
+                            print('   FAILED: %s' % e2, flush=True)
             finally:
-                app.quit()
+                try:
+                    app.quit()
+                except Exception:
+                    pass
             if failed:
                 print('scan failures: ' + ', '.join(failed))
 

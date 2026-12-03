@@ -17,6 +17,7 @@ Start the website first (in cmpe287-ocr-testing):  .venv/bin/python -m uvicorn s
   python3 emulator_to_dashboard.py scan_3 --url https://cmpe287-ocr-testing.onrender.com
 """
 import argparse
+import difflib
 import json
 import os
 import shutil
@@ -41,13 +42,20 @@ def check_emulator():
         sys.exit("No emulator found (adb: %r). Start it in Android Studio (Device Manager) and try again." % out)
 
 
+def adobe_documents():
+    emu.adb("shell", "am", "force-stop", "io.appium.uiautomator2.server")       # it blocks screen reads
+    emu.adb("shell", "am", "force-stop", "io.appium.uiautomator2.server.test")
+    return emu.list_documents()
+
+
 def list_device_files():
+    print("Recent Adobe Scan documents: %s" % (", ".join(adobe_documents()) or "(none found)"))
     exts = (".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff")
     for d in DEVICE_DIRS:
         out = emu.adb("shell", "ls", "-1", d)
         files = ["%s/%s" % (d, l.strip()) for l in out.splitlines() if l.strip().lower().endswith(exts)]
         print("%s: %s" % (d, ", ".join(files) if files else "(no PDFs or images)"))
-    print("Adobe Scan documents are exported by name, e.g.: python3 emulator_to_dashboard.py scan_3")
+    print("Scan an Adobe Scan document by its name, e.g.:  ./SCAN.command scan_3")
 
 
 def pull_file(device_path):
@@ -176,8 +184,18 @@ def main():
     files = []
     for name in a.names:
         print("emulator: exporting '%s' from Adobe Scan ..." % name, flush=True)
-        files.append(export_from_adobe_scan(name))
+        try:
+            files.append(export_from_adobe_scan(name))
+        except emu.NotFound as e:
+            print("\n  '%s' is not a document in Adobe Scan." % name)
+            close = difflib.get_close_matches(name, e.available, n=3, cutoff=0.5)
+            if close:
+                print("  Did you mean: %s ?" % ", ".join(close))
+            print("  Recent documents in Adobe Scan: %s" % (", ".join(e.available) or "(none found)"))
+            continue
         print("  -> %s" % os.path.relpath(files[-1], HERE))
+    if not files and not a.pull:
+        sys.exit(1)
     for p in a.pull:
         print("emulator: pulling %s ..." % p, flush=True)
         files.append(pull_file(p))

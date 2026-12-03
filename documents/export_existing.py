@@ -56,20 +56,68 @@ def wait_for(text=None, desc=None, timeout=15):
 
 
 def home():
+    # restart Adobe Scan so it opens on its Home tab with the newest scans at the top
+    # (an expanded "Show more scans" list is too long to scroll back up)
+    adb('shell', 'am', 'force-stop', 'com.adobe.scan.android')
+    time.sleep(1)
     adb('shell', 'monkey', '-p', 'com.adobe.scan.android', '-c', 'android.intent.category.LAUNCHER', '1')
     for _ in range(5):
         hit, ns = wait_for(desc='Scan Options', timeout=4)
         if hit:
             break
         adb('shell', 'input', 'keyevent', 'BACK')
+    # the app may reopen on its Files tab; the document cards live on the Home tab
+    tabs = [n for n in find(nodes(), text='Home') if n['box'][1] > 2100]
+    if tabs:
+        tap(tabs[0])
+        time.sleep(1.5)
     for _ in range(4):                                   # list back to the top
         adb('shell', 'input', 'swipe', '540', '700', '540', '1900', '250')
     time.sleep(1)
 
 
-def share_button(name):
-    # scroll the home list until the card titled <name> is on screen with its Share icon
-    for _ in range(25):
+class NotFound(RuntimeError):
+    """The document name is not in Adobe Scan (carries the names that are)."""
+    def __init__(self, name, available):
+        super().__init__('%s not found in Adobe Scan' % name)
+        self.name, self.available = name, available
+
+
+def show_more(ns):
+    # the home list shows recent scans only; "Show more scans" at the bottom loads the rest
+    more = [n for n in find(ns, text='Show more scans') if n['box'][1] < 2130]
+    if more:
+        tap(more[0])
+        time.sleep(1.5)
+        return True
+    return False
+
+
+def list_documents(max_swipes=6, limit=15):
+    """Names of the most recent documents on Adobe Scan's Home tab (newest first)."""
+    home()
+    names, idle = [], 0
+    for _ in range(max_swipes):
+        ns = nodes()
+        added = [n['desc'][:-len(', thumbnail.')] for n in ns
+                 if n['desc'].endswith(', thumbnail.') and n['desc'][:-len(', thumbnail.')] not in names]
+        names += added
+        if len(names) >= limit or find(ns, text='Show more scans'):
+            break
+        idle = 0 if added else idle + 1
+        if idle >= 2:
+            break
+        adb('shell', 'input', 'swipe', '540', '1700', '540', '900', '400')
+        time.sleep(0.8)
+    home()
+    return names[:limit]
+
+
+def share_button(name, recent_swipes=8, older_swipes=8):
+    """Scroll to the card titled <name> and return its Share icon: first the recent list on Home,
+    then (after "Show more scans") a limited number of older scans."""
+    expanded, swipes = False, 0
+    while swipes < (recent_swipes + (older_swipes if expanded else 0)):
         ns = nodes()
         titles = [n for n in find(ns, text=name) if n['box'][1] < 2050]
         for t in titles:
@@ -79,8 +127,12 @@ def share_button(name):
                     and y - 20 <= n['box'][1] <= y + 420 and n['box'][3] < 2130]
             if cand:
                 return cand[0]
+        if not expanded and show_more(ns):
+            expanded = True
+            continue
         adb('shell', 'input', 'swipe', '540', '1700', '540', '1100', '400')
         time.sleep(0.8)
+        swipes += 1
     return None
 
 
@@ -92,7 +144,7 @@ def export(name):
     home()
     btn = share_button(name)
     if btn is None:
-        raise RuntimeError('%s not found on the Adobe Scan home list' % name)
+        raise NotFound(name, list_documents())
     tap(btn)
     send, _ = wait_for(text='Send a copy', timeout=15)
     if send is None:
