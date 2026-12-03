@@ -1,0 +1,149 @@
+... 
+Pavan C1 Component Design DOcX 
+File 
+Edit 
+View 
+Insert 
+Format Tools 
+Gemini 
+Help 
+Q Menus 
+eo docs.google.com/document/d/1kgwHEjflmp30NM4jcDTO3D1egRN7b3oT/edit 
+Document tabs 
+Tab1 
+1. Introduction and com... 
+Component C1: System D.. 
+C1 Section 1: Compone... 
+C1 Section 2: Compone... 
+C1 Section 3: Functions.. 
+C1.3.1 CIlass diagram .. 
+C1.3.2 Flowchart 
+C1.3.3 State diagram 
+C1.3.4 Sequence diag. 
+C1.3.5 Pseudocode 
+C1.3.6 Data and data.. 
+C1 Section 4: Business I.. 
+C1 Section 5: GUI design 
+C1.5.1 Storyboard 
+C1.5.2 Function partit.. 
+C1.5.3 UI markup diag... 
+C1.5.4 GUI template: ... 
+Normal text 
+Calibri 
+Component 
+AUTO SOUND | CMPE 281, Group 8 
+| Deliverable #2 
+C1 System Dashboard and Owner 
+Subscriptions 
+C2 loT Device Manager 
+C3 Data Management 
+CS DB Management 
+Component Design: C1 (Pavan Kumar Boyina) 
+Intelligent Cloud Platform for Smart Cars (audio-based surveillance): all five components 
+C4 Alert Tracking and ML Orchestrator 
+1 
+Topic 
+Transport and auth 
+Errors and codes 
+-9 + 
+BI U A 
+Lists. time. ids 
+Enumerations 
+Req. 
+FR-1 
+2 
+Owner 
+1. Introduction and common conventions 
+HTTP 
+Pavan Kumar Bovina 
+Requirement traceability 
+Rishi Sheth 
+query. 
+Rishi Sheth 
+Anusha Tulasi 
+Anusha Tulasi 
+Requirement (short) 
+a System 
+Login, Wt. 
+3 
+HTTPS | 
+Convention used by every component 
+Role in the platform 
+The five components share one login and role check, one set of repositories and the same two databases, so the team wrote one document with 
+one template for all of them. Each component chapter has the five required sections: (1) overview, (2) interfaces with REST API parameters, (3) 
+functions, data design and behaviour (class, flow, state and sequence diagrams, pseudocode), (4) business logic with decision tables, (S) GUI design 
+(style, storyboard, partition tree, Ul markup, GUl template). 
+PestgresQL (RDS) 
+slert broe conf 
+React web Ul: F1 to FB (AUTO soUND) 
+Login, JWT and role guard, owner views, subscriptions, fleet 
+statistics. 
+4 
+Device inventory, Wi-Fi settings, commands, heartbeat. 
+Audio upload, S3 storage, record queue, worker, edge buffer. 
+CNN classification, anomaly flag, alerts, status, models, alert 
+types. 
+Fiqure 1-1, Components, actors and data stores 
+Repositories, schema, health, backup, retention. 
+Devices. W 
+Owner enables or disables alert categories 
+filtormhlo aloct
+bictor
+loT staff 
+nd arites 
+5 
+CMPE 281 Group 8 | AUTO SOUND: Component Detailed Design 
+Cloud staff 
+..3 Data 
+udo ingest 53. record 
+Mongoba (Atas) 
+CN 
+Classyalerta 
+Edge client (CARLA car) 
+TPS. JSON (snake case). Users send Authorization: : Bearer <JWT> (HS256. 60 min, claims su 
+Manaoemen 
+Amazon S3 
+s heat 
+6 
+|Frames 
+F1, F2, F3, F6 
+F4, F5 
+Ingestion tab 
+F7, F8 
+Data Health tab 
+role); edge 
+e devices send X-Device-Key. 
+POST /Ogin, GET /health. Every protected route uses reaquire role(*roles); owner queries are filtered by 
+t 
+Main interfaces 
+7 
+Requirements 
+the owner's car ide rekey. 
+Public: 
+("detail": "message"), 200, 201, 202 (background work), 204, 401 not signed in, 403 role/scope, 404, 409 state conflict, 413, 415, 422 invalid 
+input, 503 dependency down. 
+FR-1, 2, 7,9 
+FR-3,4 
+FR-S 
+FR-2, 5 to 8 
+page (default 1) and page_size (20, max 100) return { items, page, page size, total ). Times are ISO 8601 UTC; PostgreSQL ids are integers, alert 
+ids are Objectid strings, record and job ids are UUIDS. 
+GET. POST /subscriptions 
+FR-9. all 
+sound type: emergency, in vehicle, human, trafic, environmental. severity: low < medium < high < critical. alert status: new, acknowledged, 
+resolved. record status: pending, processing, processed, failed. device status: registered, online, offline, configuring. 
+8 
++ 
+O Share 
+Managed by sjsu.edu 
+Pavan Kumar Boyina 
+pavankumar.boyina@sjsu.edu 
+pavan kumar boyina 
+bpavan8796 @gmail.com 
+Add another account 
+Sign out of all accounts 
+G Manage your Google Account 
+Privacy Policy 
+Terms of Service 
+SJSU 
+X 

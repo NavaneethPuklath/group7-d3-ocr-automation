@@ -1,0 +1,94 @@
+ir before contraction: keep the tensor, log
+
+“the collapse and the residue
+
+2 Pluralism is the responsible move: four lenses, and
+# human on conflict.
+
+3 Auditable by;construction, fails safe; never open,
+
+Structure before the sealar
+
+‘A single good/bad score discards what an audit needs
+which stakeholders are affected, what is owed to each,
+who consented, and who bears imposed risk ErisML
+keeps that structure as a typed object through the
+whole evaluation and performs decision contraction (2)
+only at the end, Jogging the weights used, who lost, and
+what moral residue remains, The claim is not that the
+_ system knows what is good. It is that every collapse
+from structure to verdict is recorded and replayable.
+‘The compiler
+erien1-compiler (alpha v0.9.0, PyPI, MIT, 47\tests)
+runs a 12-pass pipeline In outline: text —+ segment
+=» extract + canonicalize + MoralGraph — tensorize
++ DEME ~+ DecisionProof. The MoralGraph is typed
+(stakeholder, act, maxim, commitment, fact and norm,
+nodes) and carries & canonical SHA-256 hash. Extrac-
+tion has three tiers: deterministic rules, an LLM tier
+(LLM with a critic pass), and o LaBSE classifier-head
+
+lenses, no silent winner, One graph is read
+gh four projections: consequentialist (harm ten-
+Gini, worst-off, exact Shapley attribution), deontic
+tan universalizability gates in Z3 SMT, where an
+\T core witnesses a contradiction in conception),
+‘and care, They are not averaged When they
+
+disagree, cross_projection_disagreesent fires and
+the decision goes to @ human, The compiler does not
+pick ® moral theory and hide the choice.
+The runtime
+erisel-1ib (v3.10 on PyPI) sits between an agent's
+planner and its actuators in three layers: Refte (fast
+hard stops), Tactical (full MoralVector reasoning. 19
+100 ms) and Strategic (policy recording and human Ove,
+‘sight), emitting ALLOW, REVISE or BLOCK, Every decision
+‘js sealed in a DecisionProof whose SHA-256 proof_hash
+chains to the previous proof and to the IR hash of the
+- compiled material, $9 a judgment can be replayed and
+"verified. If the ethies service is unavailable, the gateway
+falls back to rule-based checks It sever fails open.
+
+The geometry, corrected
+“~~ ) Hohfeld’s normative positions [1] (Obligation, Claim,
+I Liberty, No-claim) carry two operations: the correla-
+tive swap s (agent++patient) and deontic negation r?
+‘They are commuting involutions, so they generate tl
+| Klein four-group V4. That is the measured structur
+machine-checked in Lean 4 with Mathlib Our ear!
+claim of the full dibedral group D, was an overel
+© corrected in July 2026: Dy is posited. The library i
+
+plements the full Dy machinery so the hypothesis stays
+jestable, with a regression test asserting that the imple
+
+mented operations géfierate exactly V4 ptombe
+2026 hunt in a small language model's nt state
+graded on held-out scenarios and templates, did not
+
+find the quarter-turn, and even the measured swap
+| generalizes weakly across templates, which bounds the
+instrument's power. This is the seegnd self-correction
+in the program's history: an earlier SU(2) x U(1) gauge
+hypothesis was falsified by CHSH-style tests on human
+© moral judgments [3] (N=600, all [S| < 2).
+The Bond Index By is the fraction of scenario pairs
+whose verdicts fail to commute with the swap, By = 0
+is perfect symmetry, The human baseline is 0.155, from
+20,030 Dear Abby letters (1985-201 ,
+warns at 0.25 and blocks at 0.36
+only on the swap, the one full
+the Dy V4 correction leay z af
+The same swap-based audit, generalized to a matched-
+neighborhood disparity diagnostic (the Legal Bond In-
+dex), detects excess cross-race divergence in the
+COMPAS data: LBI = 1,049 {1.027, 1.072] at k=20
+(binary high-risk cut: 1.092), with & conditional ran-
+
+domization test rejecting at z= 49 Itiscale
+p= 0,001), attenuating to =1,00-102 matching-
+parity specifications, Tt is a sereening
+
+signal, not a validated regulatory audit standard.
+

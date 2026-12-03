@@ -1,0 +1,122 @@
+Pavan C1Component_Design DOCx 
+3 docs.google.com/document/d/lkgwHEjfimp30NM4jcDTO3D1egRN7b30T/edit 
+File 
+Edit 
+View Insert 
+Format 
+Tools Gemini Help 
+Q Menus 
+5c 
+A 
+100% 
+Document tabs 
+Tab 1 
+1. Introduction and com... 
+Component C1: System D. 
+C1 Section 1: Compone... 
+C1 Section 2: Compone.. 
+C1 Section 3: Functions.. 
+C1.3.1 Class diagram ... 
+C1.3.2 Flowchart 
+C1.3.3 State diagram 
+C1.3.4 Sequence diag.. 
+C1.3.5 Pseudocode 
+C1.3.6 Data and data.. 
+CI Section 4: Business I. 
+C1 Section 5: GUI design 
+C1.5.1 Storyboard 
+C1.5.2 Function partit. 
+C1.5.3 Ul markup diag.. 
+C1.5.4 GUI template:.. 
+Normal text 
+Calibri 
+AUTO SOUND | CMPE 281, Group 8 | Deliverable #2 
+Component 
+1 
+System Dashboard and Owner 
+Ssbcriptions 
+Component Design: C1 (Pavan Kumar Boyina) 
+2loT Device Manacer 
+C3 Data Management 
+Intelligent Cloud Platform for Smart Cars (audio-based surveillance): all five components 
+1 
+CA Alert Tracking and ML Orchestrator 
+CS DB Management 
+tenseet and 
+Erons 
+Reg 
+FR-1 
+2 
+ons 
+Ower 
+ueny 
+Pavan Kumar Boyina 
+Rishi Sheth 
+1. Introduction and common conventions 
+Requirement traceability 
+Rishi Sheth 
+3 
+Anusha Tulasi 
+Anusha Tulasi 
+Convention used by every component 
+Requirement (short) 
+5 
+Role in the platform 
+CMPE 281 Group & | AUTO SOUND Component Detaled Desgn 
+Login, WT 
+and role uard, owner viees, subscriptions, fleet 
+statistics 
+Device inventory Wfisettings, commands, heartbeat 
+Audio upload, $3 storage, reord queue, worker, edge buffet 
+CNN dassfication, anomaly fag, alerts, status, models, alert 
+types 
+Owner enables or dsables alert categories 
+Repositories, schema, health, backup, retention 
+The five components share one login and role check, one set of repositories and the same two databases, so 
+oses, SO the team wrote one document with 
+one template for all of them. Each component chapter has the fve required sections: (1) overview, (2) intertaces with REST API parameters, (3) 
+functions, data design and behaviour (class, flow, state and sequence diagrams, pseudocode), (4) business logic with decision tables, (5) GUI design 
+(style, storyboard, partition tree, Ul markup, GUI template). 
+Frames 
+F1. F2. F1, F6 
+F4FS 
+lingestion tab 
+F7, F8 
+Data Health tab 
+7 
+Malin interfaces 
+Reguirements 
+HTTPS 
+w(snake case) Usern send Authorization Bearer <W> 
+(HS2s6, 60 min daims ub and role)k edee devices send 
+Oevice -Key 
+y Public 
+POST ogin, GET ealth Every protected route uses reguire role(rolesk owner Queries are fütered hy the enets c i 
+in the dth 
+by 
+owner's car ids 
+FR-1 2. 7,9 
+FR-&,4 
+FR-S 
+(detal: "message 200, 201, 202 (bacdground work), 204, 401 not siened in, 403 rolescope, 404, 409 state conflict, 413, 415, 422 invald 
+input, 5O3 dependency down 
+FR-2. 5 to & 
+page (detaut 1) and page sie (20, mas 100) return ( tems, page. page se, total ) Times are sO 8601 UTC, PostgresQL Ids are integers, alert 
+ids are Objectid string, record and job ids are UUIDs 
+GET POST Aubscriptions 
+FR-9. a 
+sound_type emergency, in vehice, human, trafie, environmental. severity: low < medum < hgh e critical alert status ne acknowledged, 
+resolved record status pending. processing. processed, faled device status: registered, online, offlne, confguring 
+8 
++ 
+Managed by sisu.edu 
+Share 
+Pavan Kumar Boyina 
+pavankumar.boyina @sjsu.edu 
+pavan kumar boyina 
+bpavan8796@gmail.com 
+Add another account 
+Sign out of all accounts 
+G Manage your Google Account 
+Privacy Policy• Terms of Service 
+SJSU 

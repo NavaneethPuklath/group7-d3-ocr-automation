@@ -1,0 +1,53 @@
+Punt
+HP Edge Al SJSUHack BUD
+
+Build something real that runs at the edge first and reaches the cloud only when it needs to.
+25 teams | 1ZGX Nano GB10 unit perteam [1 week | SSH-only access | Train & Serve Locally
+
+The Challenge ‘
+
+Cloud-only Al is expensive, latency-bound, and legally awkward the moment sensitive data leaves
+the building. Cloud-free Al hits a capability ceiling. Your job jg to prove the third path.
+
+Build a working edge Al application that runs its primary inference On your assigned ZGX
+Nano, and that makes an explicit, defensible, measurable decision about when tp escalate
+to the cloud. |
+
+i 1 :
+You must name a target user (a cyber security professional, 8n Al engineer, a f se, a line
+supervisor, a field technician, a school counselor, a musician - Someone specific), name the
+problem you are solving for them, and show that your system solves it under conditions the cloud
+alone cannot: no connectivity, hard latency budgets, data residency Constraints, or per-token cost
+ceilings, data gravity or sovereign Al requirements. :
+
+This is Nota demo-of-a-motel contest. It is a Edge Al systems contest.
+
+Your Hardware and ACcess
+Bring your own \aptops,
+
+ach team is assigned one ZGX\Nano built on the NVIDIA GB10 Grace
+
+128 GB of coherent unified me meaning models up to roughly 200B
+erved logally. Peak throughputs on the order of 1 PFLOP at FP4
+models can be fine-tuned on device as well and hackers are
+
+om models to improve @ performance of their prototypes over standard
+open weight, open source foun dational model: ' A
+
+parameters at NVFP4 cant
+precision. Smaller param
+
+eVices have hp1, hp2, hp3... hpX usernames to simplify device
+detection and management, All userna Suse “edgehack” as the password. Credentials
+issued at kickoff. DO NOT acces il i device.
+
+BO IDnet. Units are peers, not a cluster, your team
+own their device. Coordinated mutti-unit experiments are not supported in this hack.
+
+* Rules of engagement: Do not SS} into another team's node. Do not saturate shared
+egress. Do not sudo reboot and walk away, You may use anything else you can install. You
+may not offload your core inference to a cloud GPU and call it edge, but you can
+orchestrate complex workloads to the cloud/f architected as part of your prototype.
+
+° State: Assume your node is wiped at the end of the event. Everything that matters lives in
+your repo, which you must submit as part of hack deliverables.

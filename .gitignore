@@ -1,0 +1,18 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Appium / tool output and build intermediates
+appium.log
+tools/receiver/build/
+scans_text/_tmp/
+documents/scans_text/_tmp/
+
+# Secrets (none are used here, keep it that way)
+.env
+.env.*
+
+# OS
+.DS_Store

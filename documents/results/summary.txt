@@ -1,0 +1,26 @@
+OCR engine: tesseract 5.5.5 (eng, --psm 3; orientation: OSD when confidence >= 5, else best of 4 rotations)
+Automated test run, documents suite - 2026-12-02 18:04
+
+Test cases scored: 52   Pass: 0   Fail: 52   Pass rate: 0.0%
+   High severity failures: 40
+   Medium severity failures: 6
+   Low severity failures: 6
+
+By augmentation:
+   none     37 cases  pass   0  mean target CA 86.2%
+   blur      3 cases  pass   0  mean target CA 88.1%
+   dark      3 cases  pass   0  mean target CA 98.0%
+   rotate    3 cases  pass   0  mean target CA 82.1%
+   jpeg      3 cases  pass   0  mean target CA 97.3%
+   noise     3 cases  pass   0  mean target CA 69.0%
+
+Result changed vs. previously recorded run: 0 (none)
+
+3D model size (complexity): context 19 x input 21 x output 12 = 4788 combinations
+Test cases automated: 52 (37 real captures of 3 documents + 15 augmented)
+Input leaves covered:   21 of 21 (100.0%)
+   not covered: none
+Context leaves covered: 19 of 19 (100.0%)
+   not covered: none
+Output sections checked: 5 of 6 (Body text, Exact values, Reading order, Tables and fields, Noise)
+Decision table rules run: Context R2, Context R4, Context R5, Context R6 (orientation), Context R7 (image quality), Docs R1, Docs R5

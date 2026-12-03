@@ -1,0 +1,44 @@
+HP Edge Al SJSUHack BD
+
+Build something rss] Tast rums st the edige first end reaches the cloud only when it needs to.
+‘25 teams | 1 2GX Nano GB10 unit per team j 1 week | SSH-only access | Train & Serve Locally
+
+The Casilenge
+
+(Cinuc-orily Al is expensive, istency-bound, and legally ewkward the moment sensitive data leaves
+the Suittimg. Cinud-tree Al hits 2 capability ceiling. Your job is to prove the third path.
+
+Bailid 2 working edge Al application that runs its primary inference on your assigned ZGX
+Nano, and thet makes an explicit, defensibie, measurable decision about when to escalate
+‘> the cious.
+
+You Tost name & tavest user (a cyber secumty professional, an Al engineer, a nurse, a line
+superisot, 8 fisit techmician, 2 school counselor, e musician - someone specific), name the
+prubism you are solving for them, and show thet your system soives it under conditions the cloud
+ceilmgs, Gate grevity or sovereign Al requirements.
+
+Ths 3 not. 2 demo-cf-e-modal comes: ft is 2 Edge Al systems contest
+
+Your Hardware and Access
+
+Bring your own tapiops. Sach teams assigned one ZGX Nano built on the NVIDIA GB10 Grace
+Sects! Supechp with?22 GS of coherent unified memory, meaning models up to roughly 200B
+pEtemeters at NVEPS can be served incaity. Peak throughput is on the order of 1 PFLOP at FP4
+@ecsen Smale peremete modais can be fine-tuned on device as weil and hackers are
+‘SMORuged to Tash Custom models to mmprove the performance of their prototypes over standard
+Open seqgit, oper source toundstonal models.
+
+= Access: SSH only. Dewces have hp), hp2, hp3_ hpX usernames to simplify device
+ORacton enc management. Al usememes use “edgehack” as the password. Credentiais
+ismued akockot DO NOT access another team's device.
+
++ Memorking- Al 25 unm stave one SISU subnet. Units are peers, not a cluster, your team
+cum Ther dewice. Coortineted mult-uni experiments ars not supported in this hack.
+
+- Safes of engagement Do not SSH ip another team's node. Do not saturate shared
+egress. Do not ausio reboot and walk away. You may use enything eise you can install. You
+mayne Offinat your core imerence wm a cloud GPU and call it edge, but you can
+orchestrate compier workloads to the cloud f architected as par of your prototype.
+
+= Sume: Assume you node is wiped at the end of the event. Everything that matters lives in
+wow Tepo, whch you must submit 26 part of hack deliverables.

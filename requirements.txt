@@ -1,0 +1,5 @@
+Appium-Python-Client
+PyMuPDF
+rapidfuzz
+pillow
+numpy

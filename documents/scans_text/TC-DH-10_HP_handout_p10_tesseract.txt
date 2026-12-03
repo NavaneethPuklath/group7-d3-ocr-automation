@@ -1,0 +1,48 @@
+HP Edge Al SJSUHack BY GD
+
+Build something real that runs at the edge first and reaches the cloud only when it needs to.
+25 teams | 1 ZGX Nano GB10 unit per team | 1 week | SSH-only access | Train & Serve Locally
+
+The Challenge
+
+Ctoud-only Al is expensive, latency-bound, and legally awkward the moment sensitive data leaves
+the building. Cloud-free Al hits a capability ceiling. Your job isto prove the third path.
+
+Build a working edge Al application that runs its primary inference on your assigned ZGX
+Nano, and that makes an explicit, defensible, measurable decision about When to escalate
+to the cloud.
+
+You must name a target user (a cyber security professional, an Al engineef, a nurse, a line
+supervisor, a field technician, a school counselor, a musician - Someone specifi€), name the
+problem you are solving for them, and show that your system solves it under conditions the:cloud
+ne.cannot: no connectivity, hard latency budgets, data residency Constraints, or per-token cost
+ceilings, data gravity or sovereign Alrequirements. a;
+
+ee
+
+his is not a demo-' -of-a-model contest. It is a Edge Al systems contest.
+
+Blackwell Superchip with128 GB of coherent unified’ memory, ning models up to roughly 200B
+parameters at NVFP4 can be served locally. Peak throughputi the order of 1 PFLOP at FP4
+precision. Smaller parameter models Can be fine-tuned on device as well and hackers are
+encouraged to train custom models to improve the performance of their prot totypes over standard
+open weight, open source foundational models. ?
+
+Your Hatdware and Access
+(Bring ur own laptops. Each teamis assigned ype builton the NVIDIA GB10 Grace
+‘ou
+
+e Access: SSH only. Devices have hp1, hp2, hase. : hx usernames to simplify device
+tection and management. All usernames use “edgehack” as the password. Credentials
+is ret d at kickoff. DO NOT access another team’s device.
+
+N etworking: All 25 units share one SJSU subnet. Units are peers, not a cluster, your team
+own their device. Coordinated multi-unit experiments are not supported in this hack.
+
+e Rules of engagement: Do not SSH into another team's node. Do not saturate shared
+egress. Do not sudo reboot and walk away. You may use anything else you can install. You
+may not offload your core inference to a cloud GPU and call it edge, but you can
+orchestrate complex workloads to the cloud if architected as part of your prototype.
+
+State: Assume your node is wiped at the end of the event. Everything that matters lives in
+your repo, which you must submit as part of hack deliverables.

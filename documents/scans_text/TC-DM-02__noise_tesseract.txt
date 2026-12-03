@@ -1,0 +1,15 @@
+keeps tha tructure as a typed object th
+aluation and performs iepiiey cont
+
+age podectiér _disagreemen
+6s . The compiler do n0
+
+sml-lib (v3 0 on PyPI) sits between an agent’ s
+
+lanner and its actuators in three layers: Reflex (fast
+hard : Stops), Tactic (full Moral Vector reasoning, ,
+
+egic (policy recording and human Ove,_
+
+ght), emittin ALLOW, REVISE or BLOCK. Every decision
+

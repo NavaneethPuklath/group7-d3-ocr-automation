@@ -1,0 +1,46 @@
+HP Edge Al SJSUHack rat nG @
+
+Build something real that runs at the edge first and reaches the cloud only when it needs to.
+25 teams | 1 ZGX Nano GB10 unit perteam | 1 week | SSH-only access | Train & Serve Locally
+
+The Challenge
+
+Cloud-only Al is expensive, latency-bound, and legally awkward the moment sensitive data leaves
+the building. Cloud-free Al hits a capability ceiling. Your job isto prove the third path.
+
+Builda working edge Al application that runs its primary inference on your assigned ZGX
+
+Nano, and that makes an explicit, defensible, measurable decision about when to escalate
+1 to the cloud.
+
+You must name a target user (a cyber security professional, an Al engineer, a nurse, a line
+supervisor, a field technician, a'school counselor, a musician - someone specif®),
+problem you are solving for them, and show that your system solves it under condi
+
+1e cannot: no connectivity, hard latency budgets, data residency Constraints, or per-
+ae gs, data gravity or so algn Alrequirements. ,
+
+ackwell Superchip 8 GB of coherent unifie ning models up to roughly 200B
+r meters at NV’ 4.can e served locally. Peak throughpu ‘the order of 1 PFLOP at FP4
+
+; arameter ls Can ben fine-tuned on device as well and hackers are
+custom ee to moon the performance of their pyotatypes over standard
+source foundational models.
+
+e Access: Ssh only. Devices have nel, hp2, hagin. hpX usernames to simplify device
+|and management. All usernames use “edgehack” as the password, Credentials
+ickoff. DO NOT access another team’s device.
+
+etworking: All 25 units share one SJSU subnet. Units are peers, not a cluster, your team
+own their device. Coordinated multi-unit experiments are not supported in this hack.
+
+Rules of engagement: Do not SSH into another team's node. Do not saturate shared
+egress. Do not sudo reboot and walk away. You may use anything else you can install. You
+may not offload your core inference to a cloud. GPU and call it edge, but you can
+orchestrate complex workloads to the cloud if: architected as part of your prototype.
+
+entons Ss. Each tear assigned yeaa on the NVIDIA GB10 Grace
+
+e State: Assume your node is wiped at the end of the event. Everything that matters lives in
+your repo, which you must submit as part of hack deliverables.
+

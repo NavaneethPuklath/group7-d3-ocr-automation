@@ -1,0 +1,153 @@
+107 image(s) to scan
+[1/107] TC-W2  (images/TC-W2_yahoo.png)
+   ok, 1520 chars, 32s
+[2/107] TC-W3  (images/TC-W3_google5.png)
+   ok, 2499 chars, 32s
+[3/107] TC-W4  (images/TC-W4_hdfc.png)
+   ok, 878 chars, 32s
+[4/107] TC-W5  (images/TC-W5_eenadu.png)
+   ok, 781 chars, 31s
+[5/107] TC-W6  (images/TC-W6_hdfc_error.png)
+   ok, 936 chars, 32s
+[6/107] TC-W8  (images/TC-W8_amazon_tiles.png)
+   ok, 1594 chars, 31s
+[7/107] TC-W8c  (images/TC-W8c_apple_hero.png)
+   ok, 429 chars, 33s
+[8/107] TC-W9  (images/TC-W9_apple_footer.png)
+   ok, 3521 chars, 32s
+[9/107] TC-W10  (images/TC-W10_googlefonts.png)
+   ok, 929 chars, 31s
+[10/107] TC-W10a  (images/TC-W10a_googlefonts_top.png)
+   ok, 806 chars, 34s
+[11/107] TC-W10b  (images/TC-W10b_canva_poster.png)
+   ok, 174 chars, 32s
+[12/107] TC-W11  (images/TC-W11_amazon.png)
+   ok, 1741 chars, 32s
+[13/107] TC-W12  (images/TC-W12_thehill_popup.png)
+   ok, 1590 chars, 32s
+[14/107] TC-WC1  (images/TC-WC1_wikidata_dark.png)
+   ok, 1312 chars, 31s
+[15/107] TC-WC2  (images/TC-WC2_yahoo_zoomed.png)
+   ok, 189 chars, 31s
+[16/107] TC-WC3  (images/TC-WC3_photo.jpeg)
+   ok, 2594 chars, 34s
+[17/107] TC-WC4  (images/TC-WC4_photo.jpeg)
+   ok, 231 chars, 32s
+[18/107] TC-W1~blur  (images_aug/TC-W1_gdocs__blur.png)
+   ok, 3464 chars, 31s
+[19/107] TC-W2~blur  (images_aug/TC-W2_yahoo__blur.png)
+   attempt 1 failed: could not find "Share on newest scan" (screenshot: results/error_screen.png)
+   ok, 1486 chars, 73s
+[20/107] TC-W3~blur  (images_aug/TC-W3_google5__blur.png)
+   ok, 2264 chars, 31s
+[21/107] TC-W4~blur  (images_aug/TC-W4_hdfc__blur.png)
+   ok, 858 chars, 31s
+[22/107] TC-W5~blur  (images_aug/TC-W5_eenadu__blur.png)
+   ok, 644 chars, 32s
+[23/107] TC-W6~blur  (images_aug/TC-W6_hdfc_error__blur.png)
+   ok, 897 chars, 31s
+[24/107] TC-W8~blur  (images_aug/TC-W8_amazon_tiles__blur.png)
+   ok, 1426 chars, 31s
+[25/107] TC-W8c~blur  (images_aug/TC-W8c_apple_hero__blur.png)
+   ok, 421 chars, 33s
+[26/107] TC-W9~blur  (images_aug/TC-W9_apple_footer__blur.png)
+   ok, 3506 chars, 32s
+[27/107] TC-W10~blur  (images_aug/TC-W10_googlefonts__blur.png)
+   ok, 916 chars, 31s
+[28/107] TC-W10a~blur  (images_aug/TC-W10a_googlefonts_top__blur.png)
+   ok, 806 chars, 37s
+[29/107] TC-W10b~blur  (images_aug/TC-W10b_canva_poster__blur.png)
+   ok, 185 chars, 33s
+[30/107] TC-W11~blur  (images_aug/TC-W11_amazon__blur.png)
+   attempt 1 failed: could not find "OCR Receiver in share sheet" (screenshot: results/error_screen.png)
+   attempt 2 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   FAILED: could not find "photo picker" (screenshot: results/error_screen.png)
+[31/107] TC-W12~blur  (images_aug/TC-W12_thehill_popup__blur.png)
+   attempt 1 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   attempt 2 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   FAILED: could not find "photo picker" (screenshot: results/error_screen.png)
+[32/107] TC-WC1~blur  (images_aug/TC-WC1_wikidata_dark__blur.png)
+   attempt 1 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   attempt 2 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   FAILED: could not find "photo picker" (screenshot: results/error_screen.png)
+[33/107] TC-WC2~blur  (images_aug/TC-WC2_yahoo_zoomed__blur.png)
+   attempt 1 failed: could not find "new scan card" (screenshot: results/error_screen.png)
+   attempt 2 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   FAILED: could not find "photo picker" (screenshot: results/error_screen.png)
+[34/107] TC-WC3~blur  (images_aug/TC-WC3_photo__blur.png)
+   attempt 1 failed: could not find "photo picker" (screenshot: results/error_screen.png)
+   attempt 2 failed: Message: Cached elements 'By.AndroidUiAutomator: new UiSelector().text("OCR Receiver")' do not exist in DOM anymore; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+io.appium.uiautomator2.common.exceptions.StaleElementReferenceException: Cached elements 'By.AndroidUiAutomator: new UiSelector().text("OCR Receiver")' do not exist in DOM anymore
+	at io.appium.uiautomator2.model.ElementsCache.restore(ElementsCache.java:82)
+	at io.appium.uiautomator2.model.ElementsCache.get(ElementsCache.java:199)
+	at io.appium.uiautomator2.utils.gestures.Click.perform(Click.java:39)
+	at io.appium.uiautomator2.handler.gestures.Click.safeHandle(Click.java:35)
+	at io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)
+	at io.appium.uiautomator2.server.AppiumServlet.handleRequest(AppiumServlet.java:269)
+	at io.appium.uiautomator2.server.AppiumServlet.handleHttpRequest(AppiumServlet.java:263)
+	at io.appium.uiautomator2.http.ServerHandler.channelRead(ServerHandler.java:77)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:434)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:249)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:283)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:211)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.lang.Thread.run(Thread.java:1572)
+
+   FAILED: Message: Cached elements 'By.AndroidUiAutomator: new UiSelector().text("OCR Receiver")' do not exist in DOM anymore; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#staleelementreferenceexception
+Stacktrace:
+io.appium.uiautomator2.common.exceptions.StaleElementReferenceException: Cached elements 'By.AndroidUiAutomator: new UiSelector().text("OCR Receiver")' do not exist in DOM anymore
+	at io.appium.uiautomator2.model.ElementsCache.restore(ElementsCache.java:82)
+	at io.appium.uiautomator2.model.ElementsCache.get(ElementsCache.java:199)
+	at io.appium.uiautomator2.utils.gestures.Click.perform(Click.java:39)
+	at io.appium.uiautomator2.handler.gestures.Click.safeHandle(Click.java:35)
+	at io.appium.uiautomator2.handler.request.SafeRequestHandler.handle(SafeRequestHandler.java:59)
+	at io.appium.uiautomator2.server.AppiumServlet.handleRequest(AppiumServlet.java:269)
+	at io.appium.uiautomator2.server.AppiumServlet.handleHttpRequest(AppiumServlet.java:263)
+	at io.appium.uiautomator2.http.ServerHandler.channelRead(ServerHandler.java:77)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:434)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:249)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1471)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:960)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:283)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:211)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.lang.Thread.run(Thread.java:1572)
+
+[35/107] TC-WC4~blur  (images_aug/TC-WC4_photo__blur.png)
