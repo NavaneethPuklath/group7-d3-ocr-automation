@@ -1,5 +1,5 @@
 OCR engine: tesseract 5.5.5 (eng, --psm 3; orientation: OSD when confidence >= 5, else best of 4 rotations)
-Automated test run, documents suite - 2026-12-02 19:47
+Automated test run, documents suite - 2026-12-02 20:45
 
 Test cases scored: 52   Pass: 0   Fail: 52   Pass rate: 0.0%
    High severity failures: 40

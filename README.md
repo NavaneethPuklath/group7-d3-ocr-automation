@@ -26,7 +26,7 @@ link to the full report.
 
 ```bash
 # terminal 1: the website (folder cmpe287-ocr-testing)
-.venv/bin/uvicorn src.api.app:app --port 8003
+.venv/bin/python -m uvicorn src.api.app:app --port 8003
 
 # terminal 2: this folder (emulator running, Adobe Scan signed in)
 .venv/bin/python emulator_to_dashboard.py --list                          # files on the emulator

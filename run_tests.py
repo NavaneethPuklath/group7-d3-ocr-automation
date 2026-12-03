@@ -52,7 +52,7 @@ POPUP_BUTTONS = ['Skip', 'Not now', 'No thanks', 'No, thanks', 'Got it', 'Later'
 
 
 def adb(*args, binary=False):
-    out = subprocess.run([ADB, '-s', DEVICE] + list(args), capture_output=True, check=False)
+    out = subprocess.run([ADB, '-s', DEVICE] + list(args), capture_output=True, check=False, stdin=subprocess.DEVNULL)
     return out.stdout if binary else out.stdout.decode(errors='replace').strip()
 
 

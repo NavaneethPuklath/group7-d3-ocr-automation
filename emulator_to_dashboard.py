@@ -8,7 +8,7 @@
   3. the website scans every page against the master (46 checks per page); this script waits,
      prints the per-page results and the link to the full report on the website
 
-Start the website first (in cmpe287-ocr-testing):  .venv/bin/uvicorn src.api.app:app --port 8003
+Start the website first (in cmpe287-ocr-testing):  .venv/bin/python -m uvicorn src.api.app:app --port 8003
 
   python3 emulator_to_dashboard.py scan_3                    # Adobe Scan document "scan_3", asks for the master page
   python3 emulator_to_dashboard.py scan1_test scan_2 --master 1
@@ -89,7 +89,7 @@ def check_website(base):
         h = api("GET", base + "/api/health")
     except Exception as e:
         sys.exit("The website is not reachable at %s (%s).\nStart it in cmpe287-ocr-testing:  "
-                 ".venv/bin/uvicorn src.api.app:app --port 8003" % (base, e))
+                 ".venv/bin/python -m uvicorn src.api.app:app --port 8003" % (base, e))
     print("website: %s  (OCR: %s)" % (base, h.get("tesseract") or h.get("ocr_mode")))
 
 

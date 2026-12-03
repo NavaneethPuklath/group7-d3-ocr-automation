@@ -15,7 +15,7 @@ NAMES = ['scan1_test', 'scan_2', 'scan_3']
 
 
 def adb(*a, binary=False):
-    r = subprocess.run(ADB + list(a), capture_output=True)
+    r = subprocess.run(ADB + list(a), capture_output=True, stdin=subprocess.DEVNULL)   # adb shell would eat terminal input
     return r.stdout if binary else r.stdout.decode(errors='replace')
 
 
