@@ -18,6 +18,26 @@ git clone https://github.com/NavaneethPuklath/group7-d3-ocr-automation.git Group
 git clone https://github.com/NavaneethPuklath/cmpe287-ocr-testing.git      # dashboard app, next to Group7_D3
 ```
 
+## Emulator → website: scan documents from the Android emulator
+
+`emulator_to_dashboard.py` takes documents from the running emulator, sends them to the testing
+website, lets you pick the master page, waits for the scan and prints every page's result plus a
+link to the full report.
+
+```bash
+# terminal 1: the website (folder cmpe287-ocr-testing)
+.venv/bin/uvicorn src.api.app:app --port 8003
+
+# terminal 2: this folder (emulator running, Adobe Scan signed in)
+.venv/bin/python emulator_to_dashboard.py --list                          # files on the emulator
+.venv/bin/python emulator_to_dashboard.py scan_3                          # Adobe Scan document by name; asks for the master page
+.venv/bin/python emulator_to_dashboard.py scan1_test scan_2 --master 1
+.venv/bin/python emulator_to_dashboard.py --pull /sdcard/Download/letter.pdf --master 2
+```
+
+Copy a file onto the emulator with `adb push letter.pdf /sdcard/Download/` (or drag it onto the
+emulator window). Pulled files are kept in `documents/from_emulator/`.
+
 ## Run (Tesseract, no emulator needed)
 
 ```bash
