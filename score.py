@@ -4,8 +4,6 @@ import sys, os, re, json, unicodedata, csv
 from collections import Counter
 from rapidfuzz import process, fuzz
 from rapidfuzz.distance import Levenshtein
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spec import SPEC
 
 
 def norm(s):
@@ -156,20 +154,6 @@ def score_one(tc, s, gt, ocr):
     return r
 
 
-def main():
-    # usage: python3 score.py ground_truth scans_text results.csv
-    gt_dir, ocr_dir, out_csv = sys.argv[1:4]
-    rows_out = []
-    for tc, s in SPEC.items():
-        gt_name = s.get('gtfile', s['file'])
-        gt = open(os.path.join(gt_dir, gt_name + '.txt')).read()
-        ocr = open(os.path.join(ocr_dir, s['file'] + '_adobe.txt')).read()
-        rows_out.append(score_one(tc, s, gt, ocr))
-    write_csv(rows_out, out_csv)
-    for r in rows_out:
-        print(r['test_id'], r['result'], r['severity'], 'CA', r['target_ca'], 'exact', r['exact_ok'], '/', r['exact_total'], r['notes'])
-
-
 def write_csv(rows_out, out_csv):
     keys = []
     for r in rows_out:
@@ -181,6 +165,3 @@ def write_csv(rows_out, out_csv):
         w.writeheader()
         w.writerows(rows_out)
 
-
-if __name__ == "__main__":
-    main()

@@ -1,91 +1,65 @@
-# Group 7 – Deliverable 3: Adobe Scan test automation (Android emulator)
+# Group 7 – Deliverable 3: Documents OCR test automation
 
-Every test image is pushed to an Android emulator, imported into **Adobe Scan** by Appium
-(*Create from photos*, auto-crop off), saved as a PDF, OCR'd by Adobe's cloud, exported back
-through the share sheet, and its text is scored against the ground truth.
+Test automation for three real scanned documents (`scan1_test.pdf`, `scan_2.pdf`, `scan_3.pdf`,
+made with Adobe Scan for iOS): **52 test cases** = 37 real page captures (wrinkled, crumpled,
+sideways, upside down, low light, angled, cropped ...) + 15 augmented copies (blur, dark, rotate,
+heavy JPEG, sensor noise). Every case is OCR'd and scored against the document's ground truth.
 
-| Suite | Folder | Test cases | Inputs |
+| Document | Base case | Captures | Checks |
 |---|---|---|---|
-| Websites | `.` (this folder) | 114 = 19 base + 95 augmented | screenshots / photos of web pages |
-| Documents | `documents/` | 52 = 37 real captures of 3 documents + 15 augmented | the 3 Adobe Scan (iOS) PDFs: `scan1_test.pdf`, `scan_2.pdf`, `scan_3.pdf` |
+| HP Edge AI SJSUHack handout (`scan1_test`) | TC-DH | 12 | CA ≥ 95%, 10 exact values, heading order, no invented text |
+| HBR Executive flyer (`scan_2`) | TC-DB | 13 | CA ≥ 95%, 6 exact values, card captions stay with headings |
+| Moral Tensors and DecisionProofs paper (`scan_3`) | TC-DM | 12 | CA ≥ 95%, 19 exact values (IDs, versions, statistics), column reading order |
 
 ## Get the code
 
 ```bash
 git clone https://github.com/NavaneethPuklath/group7-d3-ocr-automation.git Group7_D3
-git clone https://github.com/NavaneethPuklath/cmpe287-ocr-testing.git      # dashboard app, cloned next to Group7_D3
+git clone https://github.com/NavaneethPuklath/cmpe287-ocr-testing.git      # dashboard app, next to Group7_D3
 ```
 
-The dashboard reads this folder as `../Group7_D3`, so keep the two clones side by side.
-
-## Documents with Tesseract (no emulator needed)
-
-```bash
-.venv/bin/python documents/generate_cases.py --scans <folder with scan1_test.pdf, scan_2.pdf, scan_3.pdf>
-.venv/bin/python run_tests.py --suite documents --ocr tesseract     # needs: brew install tesseract
-```
-
-## Setup (once)
+## Run (Tesseract, no emulator needed)
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-npm install -g appium && appium driver install uiautomator2
-tools/receiver/build.sh            # builds + installs the "OCR Receiver" share target on the emulator
+brew install tesseract
+.venv/bin/python documents/generate_cases.py --scans <folder with the three PDFs>   # images, ground truth, augmentations, test_cases.csv
+.venv/bin/python run_tests.py --ocr tesseract
+.venv/bin/python run_tests.py --ocr tesseract --score-only       # re-score without OCR
+.venv/bin/python run_tests.py --ocr tesseract --only TC-DH-01,TC-DM-02~blur
 ```
 
-Start the emulator (Android Studio → Device Manager, or `emulator -avd Medium_Phone_API_37.0`),
-install Adobe Scan from the Play Store and sign in once. Then start Appium:
+Results: `documents/results/results.csv` and `documents/results/summary.txt` (pass rate, results by
+augmentation, 3D-model coverage). OCR text per case is in `documents/scans_text/`.
+
+## Run through Adobe Scan on an Android emulator (optional)
+
+`run_tests.py` without `--ocr tesseract` imports every image into Adobe Scan on the emulator with
+Appium, saves the PDF, and pulls the OCR'd text back through the share sheet. Setup:
 
 ```bash
+npm install -g appium && appium driver install uiautomator2
+tools/receiver/build.sh            # installs the "OCR Receiver" share target on the emulator
 appium --address 127.0.0.1 --port 4723
 ```
 
-## Run
-
-```bash
-.venv/bin/python run_tests.py                      # websites suite
-.venv/bin/python documents/generate_cases.py       # documents: images, ground truth, augmentations, test_cases.csv
-.venv/bin/python run_tests.py --suite documents    # documents suite
-.venv/bin/python run_tests.py --suite documents --score-only   # re-score without scanning
-.venv/bin/python run_tests.py --only TC-W1,TC-W5~dark          # a few cases
-```
-
-A rerun skips images that already have text in `scans_text/` (use `--redo` to scan again).
-Each suite writes `scans_pdf/` (Adobe's PDFs), `scans_text/`, `results/results.csv` and `results/summary.txt`
-(pass rate, results by augmentation, 3D-model coverage, results that changed since the recorded run).
+Start the emulator (Android Studio), install Adobe Scan from the Play Store and sign in once.
+Note: Adobe Scan's free plan only runs text recognition on scans of up to 4 pages.
+`documents/export_existing.py` exports scans that already exist in Adobe Scan by name.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `run_tests.py` | Appium driver for Adobe Scan + scan loop + scoring, for either suite |
-| `score.py` | pass/fail rules: CA ≥ 95% on the feature, exact values, reading order, captions/rows, script, invented text |
-| `spec.py`, `model.py`, `test_cases.csv` | websites: what each case checks, 3D model, test case list |
-| `augment.py` | blur 1.5 px, dark ×0.55, rotate 4°, JPEG q12, noise σ18 (measured from the original augmented images) |
-| `documents/generate_cases.py` | builds the documents suite; capture contexts were labelled by looking at each page |
-| `documents/spec.py`, `documents/model.py` | documents: checks per document, 3D model (context × input × output) |
-| `tools/receiver/` | tiny Android app that receives Adobe Scan's "Send a copy" PDF so adb can pull it |
-| `tools/screen.sh` | dumps the emulator's current screen (elements + screenshot), used to map Adobe Scan's UI |
+| `run_tests.py` | runs the suite: Tesseract (`--ocr tesseract`) or Adobe Scan via Appium; scoring; summary |
+| `score.py` | pass/fail rules: CA ≥ 95%, exact values, reading order, captions/rows, script, invented text |
+| `augment.py` | blur 1.5 px, dark ×0.55, rotate 4°, JPEG q12, noise σ18 |
+| `documents/generate_cases.py` | builds the suite; capture contexts were labelled by looking at each page |
+| `documents/spec.py`, `documents/model.py` | checks per document; 3D model (context × input × output) |
+| `tools/receiver/`, `tools/screen.sh`, `find_buttons.py` | emulator helpers (share target, screen dump, button finder) |
 
 ## Dashboard
 
-The testing app (`../cmpe287-ocr-testing`) has an **Adobe Scan D3** tab reading these results
-(`[d3] dir` in its `config/settings.toml`). After the documents suite has run,
-
-```bash
-cd ../cmpe287-ocr-testing && .venv/bin/python scripts/run_adobe_android_doctests.py
-```
-
-also runs the app's 46-check document test plan on Adobe Scan's output (engine `scan_text`), so it
-shows up on the main Dashboard next to the Tesseract runs.
-
-## Notes
-
-* Adobe Scan shows a premium upsell after saving and occasionally a rating prompt; the driver closes
-  them with their X / "No, thanks". It never touches purchase options and never uses "Share link"
-  (that would make the scan public).
-* Every scan is stored in the signed-in Adobe account (Adobe Document Cloud).
-* The original D3 zip was truncated: `spec.py` came from the 2B Websites package, 81 augmented images
-  were regenerated with `augment.py`, and the Appium runner was rewritten.
-* Document ground truth comes from the testing app's profiles (transcribed from page 1 of each scan,
-  marked "verify before relying on absolute numbers").
+The testing app (`../cmpe287-ocr-testing`) shows these results on its **Adobe Scan D3** tab.
+Ground truth comes from the app's document profiles (transcribed from page 1 of each scan; verify
+before quoting absolute numbers).

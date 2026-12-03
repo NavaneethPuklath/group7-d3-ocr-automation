@@ -4,9 +4,9 @@
 #   1. emulator running (emulator-5554), Adobe Scan installed and signed in
 #   2. OCR Receiver helper installed (tools/receiver/build.sh) - it is the share target that saves the PDF
 #   3. appium running:  appium --address 127.0.0.1 --port 4723
-#   4. python3 run_tests.py                 (Websites suite, all 114 test cases)
-#      python3 run_tests.py --suite documents        (Documents suite, 52 test cases; run documents/generate_cases.py first)
-#      python3 run_tests.py --only TC-W1,TC-W2~blur
+#   4. python3 run_tests.py --ocr tesseract   (Documents suite, 52 test cases, local Tesseract, no emulator)
+#      python3 run_tests.py                   (same cases through Adobe Scan on the emulator)
+#      python3 run_tests.py --only TC-DH-01,TC-DM-02~blur
 #      python3 run_tests.py --score-only    (re-score what is already in scans_text/)
 #      python3 run_tests.py --redo          (scan again even if the text is already there)
 #
@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from score import score_one, write_csv
 
-SUITES = {'websites': HERE, 'documents': os.path.join(HERE, 'documents')}
+SUITES = {'documents': os.path.join(HERE, 'documents')}
 SUITE = HERE
 SPEC, model = None, None
 
@@ -379,7 +379,7 @@ def score_all(cases):
 
 
 def summary(rows):
-    suite_name = os.path.basename(SUITE) if SUITE != HERE else 'websites'
+    suite_name = os.path.basename(SUITE)
     if OCR == 'tesseract':
         ver = subprocess.run(['tesseract', '--version'], capture_output=True, text=True).stdout.split('\n')[0]
         engine = '%s (eng, --psm 3; orientation: OSD when confidence >= %.0f, else best of 4 rotations)' % (ver, OSD_MIN_CONF)
@@ -413,7 +413,7 @@ def main():
     ap.add_argument('--only', help='comma-separated test ids')
     ap.add_argument('--redo', action='store_true')
     ap.add_argument('--score-only', action='store_true')
-    ap.add_argument('--suite', default='websites', help='websites, documents, or a suite folder')
+    ap.add_argument('--suite', default='documents', help='documents (default) or a suite folder')
     ap.add_argument('--ocr', choices=['adobe', 'tesseract'], default='adobe',
                     help='adobe = Adobe Scan on the emulator (default); tesseract = local Tesseract, no emulator')
     a = ap.parse_args()
